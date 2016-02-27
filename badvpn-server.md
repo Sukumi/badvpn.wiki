@@ -12,7 +12,7 @@ talk to each other in order to establish data connections. For a general descrip
           [ --syslog-facility <string> ]  
           [ --syslog-ident <string> ]  
       )`   
-    [ --loglevel \<0-5/none/error/warning/notice/info/debug\> ]  
+    [ --loglevel `[0-5|none|error|warning|notice|info|debug]` ]  
     [ --channel-loglevel <channel-name> <0-5/none/error/warning/notice/info/debug> ] ...  
     [ --listen-addr <addr> ] ...  
     [ --ssl --nssdb <string> --server-cert-name \<string\> ]  

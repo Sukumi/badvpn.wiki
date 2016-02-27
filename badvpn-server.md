@@ -4,7 +4,7 @@ talk to each other in order to establish data connections. For a general descrip
 
 # Synopsis
 
-**badvpn-server
+**badvpn-server**    
     [ --help ]  
     [ --version ]  
     [ --logger <stdout/syslog> ]  
@@ -25,65 +25,51 @@ talk to each other in order to establish data connections. For a general descrip
 The BadVPN server is configured entirely from command line.
 
 *--help
-
     Print version and command line syntax and exit.
 
 *--version
-
     Print version and exit.
 
 *--logger <stdout/syslog>
-
     Select where to log messages. Default is stdout. Syslog is not available on Windows.
 
 *--syslog-facility <string>
-
-    When logging to syslog, set the logging facility. 
-		The facility name must be in lower case.
+    When logging to syslog, set the logging facility. The facility name must be in lower case.
 
 *--syslog-ident <string>
-
     When logging to syslog, set the ident.
 
-*--loglevel <0-5/none/error/warning/notice/info/debug>
-
+*--loglevel `[0-5|none|error|warning|notice|info|debug]`
     Set the default logging level.
 
-*--channel-loglevel <channel-name> <0-5/none/error/warning/notice/info/debug>
-
+*--channel-loglevel <channel-name> `[0-5|none|error|warning|notice|info|debug]`
     Set the logging level for a specific logging channel.
 
 *--listen-addr <addr>
-
     Add an address for the server to listen on. See below for address format.
 
 *--ssl
-
     Use TLS. Requires --nssdb and --server-cert-name.
 
 *--nssdb <string>
-
     When using TLS, the NSS database to use. Probably something like sql:/some/folder.
 
 *--server-cert-name <string>
-
-    When using TLS, the name of the certificate to use. The certificate must be readily 
-		accessible.
+    When using TLS, the name of the certificate to use. The certificate must be readily accessible.
 
 *--comm-predicate <string>
-
     Set a predicate to define which pairs of clients are allowed to communicate.  
     The predicate is a logical expression; see below for details. Available functions:  
-        **p1name(<string>)
+        **p1name(<string>)**
             *true if the TLS common name of peer 1 equals the given string.  
 	    If TLS is not used, the common name is assumed to be an empty string.  
-        **p1addr(<string>)
+        **p1addr(<string>)**
             *true if the IP address of peer 1 equals the given string.  
 	    The string must not be a name.  
-        **p2name(<string>)
+        **p2name(<string>)**
             *true if the TLS common name of peer 2 equals the given string.  
             If TLS is not used, the common name is assumed to be an empty string.
-        **p2addr(<string>)
+        **p2addr(<string>)**
             *true if the IP address of peer 2 equals the given string.  
 	    The string must not be a name.  
     There is no rule as to which is peer 1 and which peer 2.  

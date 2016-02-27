@@ -1,4 +1,4 @@
-# Permissions =
+# Permissions
 
  On Linux and other unix-like systems, it is preferable if both `badvpn-client` and `badvpn-server` programs run as seperate user accounts with limited privileges. Each program will only need read access to its corresponding NSS database (if SSL/certificates are being used), and preferably no write access to avoid accidental (or malicious) corruption of the databases.
 

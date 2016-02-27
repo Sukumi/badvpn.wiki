@@ -18,7 +18,7 @@ This page describes the event handling features of NCD. For a guide to NCD and i
 
 # Code
   
-`		 #  
+		 	`#  
 			# NCD input event handling example program.  
 			#  
 			# This program responds to volume key presses by synchronously calling an external  

@@ -1,0 +1,24 @@
+# Gentoo =
+
+ The BadVPN package is available in the Portage tree as [http://packages.gentoo.org/package/net-misc/badvpn net-misc/badvpn].
+
+# Arch =
+
+ Use the [https://aur.archlinux.org/packages/badvpn/ AUR package].
+
+# Ubuntu =
+
+ BadVPN builds are available [https://launchpad.net/~ambrop7/+archive/badvpn/+packages in a PPA].
+
+ To install BadVPN from this PPA, run as root:
+
+		add-apt-repository ppa:ambrop7/badvpn
+		apt-get update
+		apt-get install badvpn
+
+
+# Compiling from source =
+
+ See  
+    [INSTALL] (https://github.com/Sukumi/badvpn/blob/master/INSTALL)  
+		[INSTALL on Windows] (https://github.com/Sukumi/badvpn/blob/master/INSTALL-WINDOWS)

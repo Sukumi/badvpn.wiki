@@ -1,3 +1,5 @@
+#summary Event handling example in NCD
+#labels ncd,events,volume,suspend
 
 # NCD
 
@@ -30,7 +32,7 @@ It uses process_manager() and sys.watch_input() to dynamically create and remove
 # then use sys.evdev() to handle input events from their input device.
 #
 
-process events_main `
+process events_main {
     # Volume control script, called with argument "up", "down" or "mute".
     var("/usr/local/bin/volumekey") volume_script;
 
@@ -38,9 +40,9 @@ process events_main `
     list("/usr/sbin/pm-suspend") suspend_cmd;
 
     provide("GLOBAL");
-`
+}
 
-process events_watcher `
+process events_watcher {
     depend("GLOBAL");
   
     # Create process manager.
@@ -54,17 +56,17 @@ process events_watcher `
     strcmp(watcher.event_type, "removed") is_removed;
 
     # Dispatch.
-    If (is_added) `
-        manager->start(watcher.devname, "events_input_device", `watcher.devname`);
-    ` elif (is_removed) `
+    If (is_added) {
+        manager->start(watcher.devname, "events_input_device", {watcher.devname});
+    } elif (is_removed) {
         manager->stop(watcher.devname);
-    `;
+    };
 
     # Next event.
     watcher->nextevent();
-`
+}
 
-template events_input_device `
+template events_input_device {
     # Alias arguments.
     var(_arg0) dev;
 
@@ -73,45 +75,45 @@ template events_input_device `
 
     # Dispatch map.
     value([
-        `"1", "KEY_MUTE"`:"events_input_event_mute",
-        `"1", "KEY_VOLUMEUP"`:"events_input_event_vup",
-        `"1", "KEY_VOLUMEDOWN"`:"events_input_event_vdown",
-        `"1", "KEY_POWER"`:"events_input_event_power"
+        {"1", "KEY_MUTE"}:"events_input_event_mute",
+        {"1", "KEY_VOLUMEUP"}:"events_input_event_vup",
+        {"1", "KEY_VOLUMEDOWN"}:"events_input_event_vdown",
+        {"1", "KEY_POWER"}:"events_input_event_power"
     ]) dispatch_map;
 
     # Wait for input events.
     sys.evdev(dev) evdev;
 
     # Query event details.
-    dispatch_map->try_get(`evdev.value, evdev.code`) dispatch_func;
+    dispatch_map->try_get({evdev.value, evdev.code}) dispatch_func;
 
     # Dispatch or ignore.
-    If (dispatch_func.exists) `
-        call(dispatch_func, ``);
-    `;
+    If (dispatch_func.exists) {
+        call(dispatch_func, {});
+    };
 
     # Next event.
     evdev->nextevent();
-`
+}
 
-template events_input_event_mute `
-    runonce(`_caller.gdep.volume_script, "mute"`);
-`
+template events_input_event_mute {
+    runonce({_caller.gdep.volume_script, "mute"});
+}
 
-template events_input_event_vup `
-    runonce(`_caller.gdep.volume_script, "up"`);
-`
+template events_input_event_vup {
+    runonce({_caller.gdep.volume_script, "up"});
+}
 
-template events_input_event_vdown `
-    runonce(`_caller.gdep.volume_script, "down"`);
-`
+template events_input_event_vdown {
+    runonce({_caller.gdep.volume_script, "down"});
+}
 
-template events_input_event_power `
+template events_input_event_power {
     runonce(_caller.gdep.suspend_cmd);
-`
+}
 `
 
-*WARNING*: you should pass `--loglevel warning` to NCD to avoid spamming the terminal or system log with tens of lines every time the mouse is moved or key pressed, and to avoid wasting CPU building the log messages.
+**WARNING**: you should pass `--loglevel warning` to NCD to avoid spamming the terminal or system log with tens of lines every time the mouse is moved or key pressed, and to avoid wasting CPU building the log messages.
 
 For completeness, here's an example volume script, which you should place at `/usr/local/bin/volumekey`. It should be made executable, and the card name should be adjusted (look at the symlinks in `/proc/asound`).
 
@@ -125,20 +127,20 @@ INCREMENT=4%
 KEY=$1
 
 MUTED=no
-amixer -c "$`CARD`" get "$`CHANNEL`" | grep '\[off\]' >/dev/null
+amixer -c "${CARD}" get "${CHANNEL}" | grep '\[off\]' >/dev/null
 [[ $? # 0 ]] && MUTED=yes
 
 if [[ $KEY # up ]] || [[ $KEY # down ]]; then
         if [[ $MUTED # yes ]]; then
-                amixer -c "$`CARD`" set "$`CHANNEL`" unmute
+                amixer -c "${CARD}" set "${CHANNEL}" unmute
         else
                 if [[ $KEY # up ]]; then
-                        amixer -c "$`CARD`" set "$`CHANNEL`" "$`INCREMENT`"+
+                        amixer -c "${CARD}" set "${CHANNEL}" "${INCREMENT}"+
                 else
-                        amixer -c "$`CARD`" set "$`CHANNEL`" "$`INCREMENT`"-
+                        amixer -c "${CARD}" set "${CHANNEL}" "${INCREMENT}"-
                 fi
         fi
 elif [[ $KEY # mute ]]; then
-        amixer -c "$`CARD`" set "$`CHANNEL`" mute
+        amixer -c "${CARD}" set "${CHANNEL}" mute
 fi
 `

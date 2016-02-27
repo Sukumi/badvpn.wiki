@@ -46,9 +46,9 @@ If you're on Windows, simply grab the Windows build of BadVPN.
 
  All that remains is to route connections through the TUN device instead of the existing default gateway. This is done as follows:
 
-  # Add a route to the SSH server through your existing gateway, with a lower metric than the original default route.
-  # If your DNS servers are in the Internet (rather than your local network), also add routes for them (like for the SSH server). This is needed because `tun2socks` does not forward UDP by default (see below).
-  # Add default route through the virtual router in the TUN device, with a lower metric than the original default route, but higher than the SSH and DNS routes.
+  1. Add a route to the SSH server through your existing gateway, with a lower metric than the original default route.
+  2. If your DNS servers are in the Internet (rather than your local network), also add routes for them (like for the SSH server). This is needed because `tun2socks` does not forward UDP by default (see below).
+  3. Add default route through the virtual router in the TUN device, with a lower metric than the original default route, but higher than the SSH and DNS routes.
 
  This will make all external connections go through the TUN device, except for the SSH connection (else SSH would go through the TUN device, which would go through... SSH).
 
@@ -76,8 +76,8 @@ If you're on Windows, simply grab the Windows build of BadVPN.
 
  `tun2socks` can forward UDP, however this requires a daemon, `badvpn-udpgw` to run on the remote SSH server. To enable UDP forwarding:
 
-  # On the remote SSH server, start: `badvpn-udpgw --listen-addr 127.0.0.1:7300`
-  # Add the following arguments to `badvpn-tun2socks`: `--udpgw-remote-server-addr 127.0.0.1:7300`
+  1. On the remote SSH server, start: `badvpn-udpgw --listen-addr 127.0.0.1:7300`
+  2. Add the following arguments to `badvpn-tun2socks`: `--udpgw-remote-server-addr 127.0.0.1:7300`
 
 # IPv6 support 
 
@@ -105,14 +105,14 @@ If you're on Windows, simply grab the Windows build of BadVPN.
 
  The following steps show how to set transparent proxying for the virtual machine.
 
-  # Let's assume you use !VirtualBox to run the VM, and you run Tor on the host.
-  # Set the Network Adapter type in !VirtualBox to Host Only.
-  # On the host, identify the IP address of the host on the !VirtualBox  interface. This IP address can found and configured in `File->Preferences->Network`. Most likely it will be `192.168.56.1`. On a Linux host, this interface will likely be called `vboxnet0`.
-  # On the host, configure Tor to provide a SOCKS and DNS server for the VM to use. Do this by adding the following options to the torrc file (use the right IP address): "`SocksListenAddress 192.168.56.1`" and "`DNSPort 192.168.56.1:53`".
-  # Start Tor on the host. If possible, verify that it's listening on  port numbers `9050` and `53` on the IP address of the !VirtualBox interface (e.g. 192.168.56.1, not localhost!). On a Linux host, you can do this by running `netstat -nlp` as root.
-  # In the VM, configure the local network interface (the normal one, not TAP). Do not use DHCP; only set the IP address (e.g. `192.168.56.2`). At this point, is should be possible to ping the guest from the host, and the reverse.
-  # On the guest, create and configure the TUN device for `tun2socks`, as is described in SSH tunneling example above. Additionally, set the default gateway (`10.0.0.2`) as part of interface configuration, and use Tor's DNS server, e.g. `192.168.56.1`.
-  # Then finally start `tun2socks` in the guest, similarly to how it is done in the SSH example above. However, instead of using `127.0.0.1:8080` as the SOCKS server, use Tor's SOCKS server running on the host, e.g. `192.168.56.1:9050`. Note that you don't have to manually configure any routes; the default route on the TUN interface is all that is needed. This is because the SOCKS and DNS servers are on the local network, so you don't have to override the default tun2socks route.
+  1. Let's assume you use !VirtualBox to run the VM, and you run Tor on the host.
+  2. Set the Network Adapter type in !VirtualBox to Host Only.
+  3. On the host, identify the IP address of the host on the !VirtualBox  interface. This IP address can found and configured in `File->Preferences->Network`. Most likely it will be `192.168.56.1`. On a Linux host, this interface will likely be called `vboxnet0`.
+  4. On the host, configure Tor to provide a SOCKS and DNS server for the VM to use. Do this by adding the following options to the torrc file (use the right IP address): "`SocksListenAddress 192.168.56.1`" and "`DNSPort 192.168.56.1:53`".
+  5. Start Tor on the host. If possible, verify that it's listening on  port numbers `9050` and `53` on the IP address of the !VirtualBox interface (e.g. 192.168.56.1, not localhost!). On a Linux host, you can do this by running `netstat -nlp` as root.
+  6. In the VM, configure the local network interface (the normal one, not TAP). Do not use DHCP; only set the IP address (e.g. `192.168.56.2`). At this point, is should be possible to ping the guest from the host, and the reverse.
+  7. On the guest, create and configure the TUN device for `tun2socks`, as is described in SSH tunneling example above. Additionally, set the default gateway (`10.0.0.2`) as part of interface configuration, and use Tor's DNS server, e.g. `192.168.56.1`.
+  8. Then finally start `tun2socks` in the guest, similarly to how it is done in the SSH example above. However, instead of using `127.0.0.1:8080` as the SOCKS server, use Tor's SOCKS server running on the host, e.g. `192.168.56.1:9050`. Note that you don't have to manually configure any routes; the default route on the TUN interface is all that is needed. This is because the SOCKS and DNS servers are on the local network, so you don't have to override the default tun2socks route.
 
  All traffic from the VM should now be going through TOR. TCP connections will be intercepted by tun2socks and will be sent through Tor's SOCKS server; DNS queries will be sent by the guest's OS directly to Tor's DNS server. UDP will not work because Tor doesn't support UDP.
 

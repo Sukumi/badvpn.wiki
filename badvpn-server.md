@@ -1,8 +1,8 @@
-= Introduction =
+# Introduction
 This page documents the BadVPN server, which is used in a BadVPN VPN network by peers (*badvpn-client*) to
 talk to each other in order to establish data connections. For a general description of BadVPN, see [badvpn].
 
-= Synopsis =
+# Synopsis
 
 badvpn-server
     [ --help ]
@@ -21,7 +21,7 @@ badvpn-server
     [ --client-socket-sndbuf <bytes / 0> ]
 
 
-= Options =
+# Options
 The BadVPN server is configured entirely from command line.
 
 --help
@@ -112,35 +112,35 @@ The BadVPN server is configured entirely from command line.
 		Lower values will improve fairness when data from multiple peers is being sent to a given peer, 
 		but may result in lower bandwidth if the network's bandwidth-delay product to too big.
 
-= Exit code =
+# Exit code
 If initialization fails, exits with code 1. Otherwise runs until termination is requested and exits 
 with code 1.
 
-= Address format =
+# Address format 
 Addresses have the form <ipaddr>:<port> where <ipaddr> is either an IPv4 address (name or numeric), 
 or an
 IPv6 address enclosed in brackets [] (name or numeric again).
 
-= Predicates =
+# Predicates
 
 The BadVPN server includes a small predicate language used to define certain policies.
 Syntax and semantics of the language are described here.
 
-    # true
+    ## true
         Logical true constant. Evaluates to 1.
-    # false
+    ## false
         Logical false constant. Evaluates to 0.
-    # NOT <expression>
+    ## NOT <expression>
         Logical negation. If the expression evaluates to error, the negation evaluates to error.
-    # <expression> OR <expression>
+    ## <expression> OR <expression>
         Logical disjunction. The second expression is only evaluated
         if the first expression evaluates to false. If a sub-expression
         evaluates to error, the disjunction evaluates to error.
-    # <expression> AND <expression>
+    ## <expression> AND <expression>
         Logical conjunction. The second expression is only evaluated
         if the first expression evaluates to true. If a sub-expression
         evaluates to error, the conjunction evaluates to error.
-    # function_name(<arg>, ..., <arg>)
+    ## function_name(<arg>, ..., <arg>)
         Evaluation of a user-provided function (function_name is the name of the
         function, [a-zA-Z0-9_]+).
         If the function with the given name does not exist, it evaluates to
@@ -159,8 +159,8 @@ Syntax and semantics of the language are described here.
         than 1 and 0, the function evaluates to error. Otherwise it evaluates
         to what the handler function returned.
 
-= Examples =
+# Examples
 For examples of using BadVPN, see [Examples].
 
-= See also =
-[badvpn], [badvpn_client]
+# See also
+[badvpn](https://github.com/Sukumi/badvpn/wiki/badvpn), [badvpn-client](https://github.com/Sukumi/badvpn/wiki/badvpn-client)

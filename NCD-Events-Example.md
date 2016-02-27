@@ -17,25 +17,24 @@ This page describes the event handling features of NCD. For a guide to NCD and i
   It uses process_manager() and sys.watch_input() to dynamically create and remove processes that deal with specific input devices. The individual input device processes then use sys.evdev() to handle input events from their input device.
 
 # Code
-
-  `
-  \#
-  \# NCD input event handling example program.
-  \#
-  \# This program responds to volume key presses by synchronously calling an external
-  \# script for muting and adjusting volume, and responds to power button presses by
-  \# suspending using pm-suspend.
-  \#
-  \# It uses process_manager() and sys.watch_input() to dynamically create and remove
-  \# processes that deal with specific input devices. The individual input device processes
-  \# then use sys.evdev() to handle input events from their input device.
-  \#
+  
+  `#  
+  # NCD input event handling example program.  
+  #  
+  # This program responds to volume key presses by synchronously calling an external  
+  # script for muting and adjusting volume, and responds to power button presses by  
+  # suspending using pm-suspend.  
+  #  
+  # It uses process_manager() and sys.watch_input() to dynamically create and remove  
+  # processes that deal with specific input devices. The individual input device processes  
+  # then use sys.evdev() to handle input events from their input device.  
+  #
 
   process events_main {
-      \# Volume control script, called with argument "up", "down" or "mute".
+      # Volume control script, called with argument "up", "down" or "mute".
       var("/usr/local/bin/volumekey") volume_script;
 
-      \# Suspend command.
+      # Suspend command.
       list("/usr/sbin/pm-suspend") suspend_cmd;
 
       provide("GLOBAL");
@@ -44,17 +43,17 @@ This page describes the event handling features of NCD. For a guide to NCD and i
   process events_watcher {
       depend("GLOBAL");
     
-      \# Create process manager.
+      # Create process manager.
       process_manager() manager;
 
-      \# Wait for input device events.
+      # Wait for input device events.
       sys.watch_input("event") watcher;
 
-      \# Determine event.
+      # Determine event.
       strcmp(watcher.event_type, "added") is_added;
       strcmp(watcher.event_type, "removed") is_removed;
 
-      \# Dispatch.
+      # Dispatch.
       If (is_added) {
           manager->start(watcher.devname, "events_input_device", {watcher.devname});
       } elif (is_removed) {
@@ -66,13 +65,13 @@ This page describes the event handling features of NCD. For a guide to NCD and i
   }
 
   template events_input_device {
-      \# Alias arguments.
+      # Alias arguments.
       var(_arg0) dev;
 
-      \# Get global.
+      # Get global.
       depend("GLOBAL") gdep;
 
-      \# Dispatch map.
+      # Dispatch map.
       value([
           {"1", "KEY_MUTE"}:"events_input_event_mute",
           {"1", "KEY_VOLUMEUP"}:"events_input_event_vup",
@@ -83,10 +82,10 @@ This page describes the event handling features of NCD. For a guide to NCD and i
       \# Wait for input events.
       sys.evdev(dev) evdev;
 
-      \# Query event details.
+      # Query event details.
       dispatch_map->try_get({evdev.value, evdev.code}) dispatch_func;
 
-      \# Dispatch or ignore.
+      # Dispatch or ignore.
       If (dispatch_func.exists) {
           call(dispatch_func, {});
       };
@@ -114,10 +113,9 @@ This page describes the event handling features of NCD. For a guide to NCD and i
 
   **WARNING**: you should pass `--loglevel warning` to NCD to avoid spamming the terminal or system log with tens of lines every time the mouse is moved or key pressed, and to avoid wasting CPU building the log messages.
 
-  For completeness, here's an example volume script, which you should place at `/usr/local/bin/volumekey`. It should be made executable, and the card name should be adjusted (look at the symlinks in `/proc/asound`).
-
-  `
-  \#!/bin/bash
+  For completeness, here's an example volume script, which you should place at `/usr/local/bin/volumekey`. It should be made executable, and the card name should be adjusted (look at the symlinks in `/proc/asound`).  
+	
+  `#!/bin/bash
 
   CARD=Intel
   CHANNEL=Master
@@ -141,5 +139,5 @@ This page describes the event handling features of NCD. For a guide to NCD and i
           fi
   elif [[ $KEY = mute ]]; then
           amixer -c "${CARD}" set "${CHANNEL}" mute
-  fi
-  `
+  fi`  
+	

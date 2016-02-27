@@ -18,7 +18,7 @@ This page describes the event handling features of NCD. For a guide to NCD and i
 
 # Code
   
-		 	`#  
+		 	#  
 			# NCD input event handling example program.  
 			#  
 			# This program responds to volume key presses by synchronously calling an external  
@@ -109,14 +109,14 @@ This page describes the event handling features of NCD. For a guide to NCD and i
 		
 			template events_input_event_power {
 					runonce(_caller.gdep.suspend_cmd);
-			}`
+			}
 			
 
   **WARNING**: you should pass `--loglevel warning` to NCD to avoid spamming the terminal or system log with tens of lines every time the mouse is moved or key pressed, and to avoid wasting CPU building the log messages.
 
   For completeness, here's an example volume script, which you should place at `/usr/local/bin/volumekey`. It should be made executable, and the card name should be adjusted (look at the symlinks in `/proc/asound`).  
 	
-` 		#!/bin/bash
+			#!/bin/bash
 		
 			CARD=Intel
 			CHANNEL=Master
@@ -129,16 +129,16 @@ This page describes the event handling features of NCD. For a guide to NCD and i
 			[[ $? # 0 ]] && MUTED=yes
 		
 			if [[ $KEY = up ]] || [[ $KEY = down ]]; then
-							if [[ $MUTED = yes ]]; then
-											amixer -c "${CARD}" set "${CHANNEL}" unmute
+					if [[ $MUTED = yes ]]; then
+							amixer -c "${CARD}" set "${CHANNEL}" unmute
+					else
+							if [[ $KEY = up ]]; then
+									amixer -c "${CARD}" set "${CHANNEL}" "${INCREMENT}"+
 							else
-											if [[ $KEY = up ]]; then
-															amixer -c "${CARD}" set "${CHANNEL}" "${INCREMENT}"+
-											else
-															amixer -c "${CARD}" set "${CHANNEL}" "${INCREMENT}"-
-											fi
+									amixer -c "${CARD}" set "${CHANNEL}" "${INCREMENT}"-
 							fi
+					fi
 			elif [[ $KEY = mute ]]; then
-							amixer -c "${CARD}" set "${CHANNEL}" mute
-			fi`  
+					amixer -c "${CARD}" set "${CHANNEL}" mute
+			fi  
 	

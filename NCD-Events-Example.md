@@ -20,23 +20,23 @@ It uses process_manager() and sys.watch_input() to dynamically create and remove
 # Code
 
 `
-#
-# NCD input event handling example program.
-#
-# This program responds to volume key presses by synchronously calling an external
-# script for muting and adjusting volume, and responds to power button presses by
-# suspending using pm-suspend.
-#
-# It uses process_manager() and sys.watch_input() to dynamically create and remove
-# processes that deal with specific input devices. The individual input device processes
-# then use sys.evdev() to handle input events from their input device.
-#
+\#
+\# NCD input event handling example program.
+\#
+\# This program responds to volume key presses by synchronously calling an external
+\# script for muting and adjusting volume, and responds to power button presses by
+\# suspending using pm-suspend.
+\#
+\# It uses process_manager() and sys.watch_input() to dynamically create and remove
+\# processes that deal with specific input devices. The individual input device processes
+\# then use sys.evdev() to handle input events from their input device.
+\#
 
 process events_main {
-    # Volume control script, called with argument "up", "down" or "mute".
+    \# Volume control script, called with argument "up", "down" or "mute".
     var("/usr/local/bin/volumekey") volume_script;
 
-    # Suspend command.
+    \# Suspend command.
     list("/usr/sbin/pm-suspend") suspend_cmd;
 
     provide("GLOBAL");
@@ -45,17 +45,17 @@ process events_main {
 process events_watcher {
     depend("GLOBAL");
   
-    # Create process manager.
+    \# Create process manager.
     process_manager() manager;
 
-    # Wait for input device events.
+    \# Wait for input device events.
     sys.watch_input("event") watcher;
 
-    # Determine event.
+    \# Determine event.
     strcmp(watcher.event_type, "added") is_added;
     strcmp(watcher.event_type, "removed") is_removed;
 
-    # Dispatch.
+    \# Dispatch.
     If (is_added) {
         manager->start(watcher.devname, "events_input_device", {watcher.devname});
     } elif (is_removed) {
@@ -67,13 +67,13 @@ process events_watcher {
 }
 
 template events_input_device {
-    # Alias arguments.
+    \# Alias arguments.
     var(_arg0) dev;
 
-    # Get global.
+    \# Get global.
     depend("GLOBAL") gdep;
 
-    # Dispatch map.
+    \# Dispatch map.
     value([
         {"1", "KEY_MUTE"}:"events_input_event_mute",
         {"1", "KEY_VOLUMEUP"}:"events_input_event_vup",
@@ -81,13 +81,13 @@ template events_input_device {
         {"1", "KEY_POWER"}:"events_input_event_power"
     ]) dispatch_map;
 
-    # Wait for input events.
+    \# Wait for input events.
     sys.evdev(dev) evdev;
 
-    # Query event details.
+    \# Query event details.
     dispatch_map->try_get({evdev.value, evdev.code}) dispatch_func;
 
-    # Dispatch or ignore.
+    \# Dispatch or ignore.
     If (dispatch_func.exists) {
         call(dispatch_func, {});
     };
@@ -118,7 +118,7 @@ template events_input_event_power {
 For completeness, here's an example volume script, which you should place at `/usr/local/bin/volumekey`. It should be made executable, and the card name should be adjusted (look at the symlinks in `/proc/asound`).
 
 `
-#!/bin/bash
+\#!/bin/bash
 
 CARD=Intel
 CHANNEL=Master
@@ -130,17 +130,17 @@ MUTED=no
 amixer -c "${CARD}" get "${CHANNEL}" | grep '\[off\]' >/dev/null
 [[ $? # 0 ]] && MUTED=yes
 
-if [[ $KEY # up ]] || [[ $KEY # down ]]; then
-        if [[ $MUTED # yes ]]; then
+if [[ $KEY = up ]] || [[ $KEY = down ]]; then
+        if [[ $MUTED = yes ]]; then
                 amixer -c "${CARD}" set "${CHANNEL}" unmute
         else
-                if [[ $KEY # up ]]; then
+                if [[ $KEY = up ]]; then
                         amixer -c "${CARD}" set "${CHANNEL}" "${INCREMENT}"+
                 else
                         amixer -c "${CARD}" set "${CHANNEL}" "${INCREMENT}"-
                 fi
         fi
-elif [[ $KEY # mute ]]; then
+elif [[ $KEY = mute ]]; then
         amixer -c "${CARD}" set "${CHANNEL}" mute
 fi
 `

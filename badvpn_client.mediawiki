@@ -3,6 +3,45 @@ This page documents the BadVPN client, a daemon for a node in a BadVPN VPN netwo
 For a general description of BadVPN, see [badvpn].
 
 = Synopsis =
+badvpn-client
+    [ --help ]
+    [ --version ]
+    [ --logger <stdout/syslog> ]
+    (logger=syslog?
+        [ --syslog-facility <string> ]
+        [ --syslog-ident <string> ]
+    )
+    [ --loglevel <0-5/none/error/warning/notice/info/debug> ]
+    [ --channel-loglevel <channel-name> <0-5/none/error/warning/notice/info/debug> ] ...
+    [ --threads <integer> ]
+    [ --ssl --nssdb <string> --client-cert-name <string> ]
+    [ --server-name <string> ]
+    --server-addr <addr>
+    [ --tapdev <name> ]
+    [ --scope <scope_name> ] ...
+    [
+        --bind-addr <addr>
+        (transport-mode=udp? --num-ports <num> )
+        [ --ext-addr <addr / {server_reported}:port> <scope_name> ] ...
+    ] ...
+    --transport-mode <udp/tcp>
+    (transport-mode=udp?
+        --encryption-mode <blowfish/aes/none>
+        --hash-mode <md5/sha1/none>
+        [ --otp <blowfish/aes> <num> <num-warn> ]
+        [ --fragmentation-latency <milliseconds> ]
+    )
+    (transport-mode=tcp?
+        (ssl? [ --peer-ssl ] )
+        [ --peer-tcp-socket-sndbuf <bytes / 0> ]
+    )
+    [ --send-buffer-size <num-packets> ]
+    [ --send-buffer-relay-size <num-packets> ]
+    [ --max-macs <num> ]
+    [ --max-groups <num> ]
+    [ --igmp-group-membership-interval <ms> ]
+    [ --igmp-last-member-query-time <ms >]
+    [ --allow-peer-talk-without-ssl ]
 
 
 = Options =

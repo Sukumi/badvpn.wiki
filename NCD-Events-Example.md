@@ -55,7 +55,8 @@ This page describes the event handling features of NCD. For a guide to NCD and i
 		
 					# Dispatch.
 					If (is_added) {
-							manager->start(watcher.devname, "events_input_device", {watcher.devname});
+							manager->start(watcher.devname, "events_input_device",  
+														{watcher.devname});
 					} elif (is_removed) {
 							manager->stop(watcher.devname);
 					};

@@ -7,15 +7,15 @@ talk to each other in order to establish data connections. For a general descrip
 **badvpn-server
     [ --help ]  
     [ --version ]  
-    [ --logger <stdout/syslog> ]  
+    [ --logger \<stdout/syslog\> ]  
     (logger=syslog?  
         [ --syslog-facility <string> ]  
         [ --syslog-ident <string> ]  
     )  
-    [ --loglevel <0-5/none/error/warning/notice/info/debug> ]  
+    [ --loglevel \<0-5/none/error/warning/notice/info/debug\> ]  
     [ --channel-loglevel <channel-name> <0-5/none/error/warning/notice/info/debug> ] ...  
     [ --listen-addr <addr> ] ...  
-    [ --ssl --nssdb <string> --server-cert-name <string> ]  
+    [ --ssl --nssdb <string> --server-cert-name \<string\> ]  
     [ --comm-predicate <string> ]  
     [ --relay-predicate <string> ]  
     [ --client-socket-sndbuf <bytes / 0> ]  

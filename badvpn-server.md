@@ -7,11 +7,11 @@ talk to each other in order to establish data connections. For a general descrip
 **badvpn-server
     [ --help ]  
     [ --version ]  
-    [ --logger \<stdout/syslog\> ]  
-      > `(logger=syslog?    
-      >    [ --syslog-facility \<string\> ]  
-      >    [ --syslog-ident \<string\> ]  
-      > )`   
+    [ --logger <stdout/syslog> ]  
+      `(logger=syslog?    
+          [ --syslog-facility <string> ]  
+          [ --syslog-ident <string> ]  
+      )`   
     [ --loglevel \<0-5/none/error/warning/notice/info/debug\> ]  
     [ --channel-loglevel <channel-name> <0-5/none/error/warning/notice/info/debug> ] ...  
     [ --listen-addr <addr> ] ...  
